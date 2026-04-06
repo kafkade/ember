@@ -1,4 +1,43 @@
 // @ember-mail/core — shared library
-// Modules will be exported here as they are implemented.
 
-export const VERSION = '0.1.0';
+// Types and constants
+export {
+  type EmberConfig,
+  type AccountInfo,
+  type AuthResult,
+  type AIProviderName,
+  type DisplayFormat,
+  type DeviceCodeInfo,
+  DEFAULT_CONFIG,
+  GRAPH_SCOPES,
+  MSAL_CLIENT_ID,
+  MSAL_AUTHORITY,
+  KEYCHAIN_SERVICE,
+} from './types/index.js';
+
+// Config management
+export {
+  readConfig,
+  writeConfig,
+  updateConfig,
+  setConfigValue,
+  getEmberDir,
+  getConfigPath,
+  ensureEmberDir,
+} from './config/index.js';
+
+// Keychain (API key storage)
+export {
+  setApiKey,
+  getApiKey,
+  deleteApiKey,
+  listStoredProviders,
+} from './config/keychain.js';
+
+// Auth (Microsoft identity)
+export {
+  loginWithDeviceCode,
+  acquireTokenSilent,
+  getCachedAccount,
+  logout,
+} from './auth/index.js';

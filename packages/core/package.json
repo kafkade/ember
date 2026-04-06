@@ -19,6 +19,12 @@
   "engines": {
     "node": ">=18"
   },
-  "files": ["dist"],
-  "license": "MIT"
+  "files": [
+    "dist"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@azure/msal-node": "^5.1.2",
+    "keytar": "^7.9.0"
+  }
 }
