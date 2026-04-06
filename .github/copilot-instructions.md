@@ -55,10 +55,18 @@ cd packages/core && pnpm vitest run src/auth/auth.test.ts
 
 ## Git Policy
 
-- **Never commit automatically.** Do not run `git commit`, `git push`, or any
-  other command that creates or modifies commits without explicit user approval.
+- **Never modify git history.** Do not run any command that creates, modifies,
+  or deletes commits, refs, or tags. This includes but is not limited to:
+  `git commit`, `git push`, `git rebase`, `git merge`, `git cherry-pick`,
+  `git revert`, `git reset`, `git tag`, `git am`, `git stash drop`.
+- **Read-only git is fine.** Commands that only inspect state are permitted:
+  `git status`, `git diff`, `git log`, `git show`, `git branch --list`,
+  `git stash list`, `git rev-parse`, etc.
+- **Staging is fine.** `git add` and `git stash push` are permitted for
+  preparing diffs or preserving work, since they don't alter commit history.
 - Always present proposed changes and let the user decide when to commit.
-- This applies to all agents, sub-agents, and automated workflows.
+- This applies to **all** agents, sub-agents, and automated workflows —
+  no exceptions, including CI-related or "cleanup" commits.
 
 ## CLI Command Structure
 
