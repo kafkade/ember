@@ -1,0 +1,9 @@
+{
+  "name": "@ember-mail/addin",
+  "version": "0.1.0",
+  "description": "Ember Outlook Add-in — deferred to V1.0",
+  "type": "module",
+  "private": true,
+  "scripts": {},
+  "license": "SEE LICENSE IN LICENSE"
+}

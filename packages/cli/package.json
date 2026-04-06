@@ -1,0 +1,39 @@
+{
+  "name": "@ember-mail/cli",
+  "version": "0.1.0",
+  "description": "Ember CLI — AI-powered email triage from the terminal",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "bin": {
+    "ember": "./bin/run.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "lint": "eslint src/",
+    "test": "vitest run",
+    "dev": "node --loader ts-node/esm bin/dev.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@ember-mail/core": "workspace:*",
+    "@oclif/core": "^4"
+  },
+  "devDependencies": {
+    "@oclif/test": "^4",
+    "ts-node": "^10"
+  },
+  "files": ["dist", "bin"],
+  "oclif": {
+    "bin": "ember",
+    "dirname": "ember",
+    "commands": {
+      "strategy": "pattern",
+      "target": "./dist/commands"
+    },
+    "topicSeparator": " "
+  },
+  "license": "MIT"
+}
